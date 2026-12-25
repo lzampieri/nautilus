@@ -14,9 +14,10 @@ return new class extends Migration
         Schema::create('login_methods', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->string('driver');
-            $table->text('credential');
+            $table->string('driver',10);
+            $table->string('credential', 181);
             $table->text('credential2')->nullable();
+            $table->unique(['driver', 'credential']);
             $table->timestamps();
         });
     }
