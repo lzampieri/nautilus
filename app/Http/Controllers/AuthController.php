@@ -37,7 +37,7 @@ class AuthController extends Controller
         $googleUser = Socialite::driver('google')->user();
         $email = Str::lower(trim((string) $googleUser->getEmail()));
 
-        $loginMethod = LoginMethod::where('driver', 'google')
+        $loginMethod = LoginMethod::where('driver', 'email')
                 ->where('credential', $email)
                 ->first();
         

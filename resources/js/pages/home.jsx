@@ -1,4 +1,4 @@
-import { router, usePage } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 
 export default function Home() {
     const { auth } = usePage().props;
@@ -23,6 +23,8 @@ export default function Home() {
                     Accedi con Google
                 </a>
             )}
+
+            <Link href={route("register")}>Registrati</Link>
         </main>
     );
 }
